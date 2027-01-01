@@ -1,79 +1,191 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shenzhen Rongxing Network Technology Co., Ltd.</title>
+    <title>Y2W Studio</title>
+    <meta name="description" content="Y2W Studio（深圳市荣星网络技术有限公司）的移动应用：作业登记本、久记搭子。">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1d1f'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-size='25' font-weight='700' text-anchor='middle' fill='%23fff'%3EY2W%3C/text%3E%3C/svg%3E">
     <style>
-        :root { --primary-color: #007AFF; --text-dark: #1d1d1f; --text-light: #86868b; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.5; color: var(--text-dark); margin: 0; padding: 0; background-color: #fff; }
+        :root { --text-dark: #1d1d1f; --text-light: #6e6e73; --line: #d2d2d7; --bg-soft: #f5f5f7; }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: var(--text-dark); margin: 0; background: #fff; }
+        a { color: inherit; }
         .container { max-width: 980px; margin: 0 auto; padding: 0 22px; }
-        header { padding: 48px 0; border-bottom: 1px solid #d2d2d7; }
-        .logo { font-size: 24px; font-weight: 600; color: var(--primary-color); }
-        .hero { padding: 80px 0; text-align: center; }
-        h1 { font-size: 48px; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 24px; }
-        .intro { font-size: 21px; color: var(--text-light); max-width: 700px; margin: 0 auto 40px; }
-        .section { padding: 60px 0; border-top: 1px solid #d2d2d7; }
-        h2 { font-size: 32px; font-weight: 600; margin-bottom: 20px; }
-        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 30px; }
-        .info-item h3 { font-size: 17px; margin-bottom: 8px; color: var(--text-dark); }
+
+        header { border-bottom: 1px solid var(--line); }
+        header .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 22px; padding-bottom: 22px; }
+        .logo { font-size: 24px; font-weight: 800; letter-spacing: 0.02em; text-decoration: none; white-space: nowrap; }
+        .logo span { font-size: 15px; font-weight: 500; color: var(--text-light); margin-left: 8px; }
+        nav a { font-size: 14px; color: var(--text-light); text-decoration: none; margin-left: 24px; white-space: nowrap; }
+        nav a:hover { color: var(--text-dark); }
+
+        .hero { padding: 88px 0 72px; text-align: center; }
+        h1 { font-size: 56px; font-weight: 700; line-height: 1.2; margin: 0 0 20px; }
+        .intro { font-size: 21px; max-width: 760px; margin: 0 auto 8px; }
+        .intro-en { font-size: 16px; color: var(--text-light); max-width: 640px; margin: 0 auto; }
+
+        h2 { font-size: 32px; font-weight: 600; margin: 0 0 28px; }
+
+        .apps { padding-bottom: 80px; }
+        .app { display: grid; grid-template-columns: 1fr 260px; gap: 48px; align-items: end; border-radius: 28px; padding: 48px 56px 0; margin-bottom: 28px; overflow: hidden; }
+        .app-zydjb { background: #f8efe1; --accent: #7a3b0c; }
+        .app-jiuji { background: #e8f0e8; --accent: #35603f; }
+        .app-jiuji .app-text { order: 2; }
+        .app-jiuji { grid-template-columns: 260px 1fr; }
+        .app-text { align-self: center; padding-bottom: 48px; }
+        .app-head { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+        .app-head img { width: 72px; height: 72px; border-radius: 17px; box-shadow: 0 6px 18px rgba(0,0,0,0.12); }
+        .app-head h3 { font-size: 28px; line-height: 1.3; margin: 0; }
+        .app-head p { font-size: 14px; color: var(--text-light); margin: 0; }
+        .tagline { font-size: 21px; font-weight: 600; color: var(--accent); margin: 0 0 12px; }
+        .desc { font-size: 15px; margin: 0 0 18px; }
+        .features { list-style: none; padding: 0; margin: 0 0 28px; display: flex; flex-wrap: wrap; gap: 8px; }
+        .features li { font-size: 13px; background: rgba(255,255,255,0.8); border-radius: 980px; padding: 5px 14px; }
+        .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+        .button { display: inline-block; background: var(--accent); color: #fff; font-size: 15px; text-decoration: none; border-radius: 980px; padding: 10px 24px; }
+        .button:hover { opacity: 0.88; }
+        .text-link { font-size: 14px; color: var(--accent); }
+        .phone { width: 260px; height: 440px; overflow: hidden; border: 8px solid #1d1d1f; border-bottom: 0; border-radius: 40px 40px 0 0; background: #1d1d1f; box-shadow: 0 16px 40px rgba(0,0,0,0.16); }
+        .phone img { display: block; width: 100%; border-radius: 32px 32px 0 0; }
+
+        .section { padding: 72px 0; border-top: 1px solid var(--line); }
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .info-item h3 { font-size: 17px; margin: 0 0 8px; }
         .info-item p { font-size: 15px; color: var(--text-light); margin: 0; }
-        footer { padding: 40px 0; background-color: #f5f5f7; color: var(--text-light); font-size: 12px; }
-        .footer-links { margin-bottom: 20px; }
-        .footer-links a { color: var(--text-light); text-decoration: none; margin-right: 15px; }
-        .footer-links a:hover { text-decoration: underline; }
+
+        footer { padding: 36px 0; background: var(--bg-soft); color: var(--text-light); font-size: 12px; }
+        footer p { margin: 0 0 6px; }
+
         @media (max-width: 734px) {
-            h1 { font-size: 32px; }
+            header .container { flex-wrap: wrap; }
+            nav a { margin: 0 20px 0 0; }
+            .hero { padding: 56px 0 48px; }
+            h1 { font-size: 36px; }
+            .intro { font-size: 17px; }
+            .app, .app-jiuji { grid-template-columns: 1fr; gap: 0; padding: 32px 24px 0; }
+            .app-jiuji .app-text { order: 0; }
+            .app-text { padding-bottom: 32px; }
+            .phone { justify-self: center; width: 240px; height: 360px; }
             .info-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <header>
-        <div class="logo">Shenzhen Rongxing Network</div>
-    </header>
+<header>
+    <div class="container">
+        <a class="logo" href="#">Y2W<span>Studio</span></a>
+        <nav>
+            <a href="#apps">应用 Apps</a>
+            <a href="#company">公司信息</a>
+            <a href="mailto:hi@y2w.com">联系我们</a>
+        </nav>
+    </div>
+</header>
 
+<main>
     <section class="hero">
-        <h1>Innovation in Mobile Solutions</h1>
-        <p class="intro">We are dedicated to building intuitive, efficient digital tools that empower productivity and streamline daily tasks for users worldwide.</p>
+        <div class="container">
+            <h1>Y2W Studio</h1>
+            <p class="intro">我们做简单好用的手机应用，帮你把每天要做的事、要记的东西安排清楚。</p>
+            <p class="intro-en" lang="en">Y2W Studio builds intuitive, efficient mobile apps for everyday tasks and learning.</p>
+        </div>
     </section>
 
-    <section class="section">
-        <h2>Corporate Information / 公司信息</h2>
-        <div class="info-grid">
-            <div class="info-item">
-                <h3>Legal Entity Name / 公司全称</h3>
-                <p>Shenzhen Rongxing Network Technology Co., Ltd.</p>
-                <p>深圳市荣星网络技术有限公司</p>
-            </div>
-            <div class="info-item">
-                <h3>Contact Email / 联系邮箱</h3>
-                <p>dev@zydjb.com</p>
-            </div>
-            <div class="info-item">
-                <h3>Registered Address / 注册地址</h3>
-                <p>Room 602, Unit 1, Building B, Zhongshang Garden, No. 10, Jia 'an Road, Anle Community, Xin 'an Subdistrict, Bao 'an District</p>
-                <p>深圳市宝安区新安街道安乐社区甲岸路10中商花园B栋一单元602</p>
-            </div>
-            <div class="info-item">
-                <h3>Business Scope / 业务范围</h3>
-                <p>Mobile Application Development, Software Technology Services.</p>
-                <p>移动应用开发、软件技术服务。</p>
+    <section class="apps" id="apps">
+        <div class="container">
+            <h2>我们的应用 / Our Apps</h2>
+
+            <article class="app app-zydjb">
+                <div class="app-text">
+                    <div class="app-head">
+                        <img src="assets/zydjb-icon.png" alt="作业登记本图标" width="72" height="72">
+                        <div>
+                            <h3>作业登记本</h3>
+                            <p>班级作业登记与管理 · iOS / Android</p>
+                        </div>
+                    </div>
+                    <p class="tagline">告别“QQ群翻作业”的焦虑</p>
+                    <p class="desc">老师和家委可以给全班统一发布作业，家长也可以自己给孩子布置，没有班级也能用。孩子做完打勾，家长在外面也能看到完成情况。</p>
+                    <ul class="features">
+                        <li>班级作业发布</li>
+                        <li>家长自主布置</li>
+                        <li>完成情况一目了然</li>
+                        <li>全程无广告</li>
+                    </ul>
+                    <div class="actions">
+                        <a class="button" href="https://www.zydjb.com" target="_blank" rel="noopener">访问官网</a>
+                        <a class="text-link" href="https://www.zydjb.com/docs/legal/privacy.html" target="_blank" rel="noopener">隐私政策</a>
+                    </div>
+                </div>
+                <div class="phone">
+                    <img src="assets/zydjb-screen.webp" alt="作业登记本家长端的今日作业页面" loading="lazy">
+                </div>
+            </article>
+
+            <article class="app app-jiuji">
+                <div class="app-text">
+                    <div class="app-head">
+                        <img src="assets/jiuji-icon.png" alt="久记搭子图标" width="72" height="72">
+                        <div>
+                            <h3>久记搭子</h3>
+                            <p>RetainBuddy · iOS / Android</p>
+                        </div>
+                    </div>
+                    <p class="tagline">今天学会，长久记住</p>
+                    <p class="desc">管理你的学习计划，按遗忘曲线提醒学习和复习。无需账号，学习数据保存在自己的设备上。</p>
+                    <ul class="features">
+                        <li>艾宾浩斯复习计划</li>
+                        <li>自定义复习间隔</li>
+                        <li>每日提醒</li>
+                        <li>简中 / 繁中 / English / 日本語 / 한국어</li>
+                    </ul>
+                    <div class="actions">
+                        <!-- 久记搭子官网地址确定后，在这里添加：<a class="button" href="https://..." target="_blank" rel="noopener">访问官网</a> -->
+                        <a class="text-link" href="retainbuddy/privacy/zh-hans/">隐私政策</a>
+                    </div>
+                </div>
+                <div class="phone">
+                    <img src="assets/jiuji-screen.jpg" alt="久记搭子的今日学习页面" loading="lazy">
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="section" id="company">
+        <div class="container">
+            <h2>公司信息 / Corporate Information</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h3>Legal Entity Name / 公司全称</h3>
+                    <p>Shenzhen Rongxing Network Technology Co., Ltd.</p>
+                    <p>深圳市荣星网络技术有限公司</p>
+                </div>
+                <div class="info-item">
+                    <h3>Contact Email / 联系邮箱</h3>
+                    <p><a href="mailto:hi@y2w.com">hi@y2w.com</a></p>
+                </div>
+                <div class="info-item">
+                    <h3>Registered Address / 注册地址</h3>
+                    <p>Room 602, Unit 1, Building B, Zhongshang Garden, No. 10, Jia 'an Road, Anle Community, Xin 'an Subdistrict, Bao 'an District</p>
+                    <p>深圳市宝安区新安街道安乐社区甲岸路10中商花园B栋一单元602</p>
+                </div>
+                <div class="info-item">
+                    <h3>Business Scope / 业务范围</h3>
+                    <p>Mobile Application Development, Software Technology Services.</p>
+                    <p>移动应用开发、软件技术服务。</p>
+                </div>
             </div>
         </div>
     </section>
-</div>
+</main>
 
 <footer>
     <div class="container">
-        <div class="footer-links">
-            <a href="#">Support</a>
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Use</a>
-        </div>
-        <p>Copyright &copy; 2026 Shenzhen Rongxing Network Technology Co., Ltd. All rights reserved.</p>
+        <p lang="en">Y2W Studio is a studio of Shenzhen Rongxing Network Technology Co., Ltd.</p>
+        <p>Copyright &copy; 2026–2027 Shenzhen Rongxing Network Technology Co., Ltd. All rights reserved.</p>
     </div>
 </footer>
 
